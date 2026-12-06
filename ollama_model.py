@@ -1,21 +1,7 @@
 # ollama_model.py
 # Author: Jean Carlos Reyes-Munoz
 
-import importlib
-
-try:
-    _ollama = importlib.import_module("ollama")
-    ResponseError = _ollama.ResponseError
-    chat = _ollama.chat
-except ImportError:
-
-    class ResponseError(Exception):
-        """Fallback used only when the Ollama package is unavailable."""
-
-    def chat(*args, **kwargs):
-        """Return a connection error instead of crashing module import."""
-        raise ConnectionError("The 'ollama' Python package is not installed")
-
+from ollama import ResponseError, chat
 
 MAX_MESSAGES = 20
 

@@ -115,3 +115,21 @@ def review_request(db_file, number, decision):
         return f"Request {number} {decision}."
     finally:
         conn.close()
+
+
+def portfolios_by_stock_percent(db_file):
+    """Return how many portfolios have each stock percentage."""
+    sql = (
+        "SELECT stock_percent, COUNT(*) AS portfolios "
+        "FROM portfolios GROUP BY stock_percent ORDER BY stock_percent"
+    )
+    return query_all(db_file, sql)
+
+
+def set_portfolio_stock_percent(db_file, portfolio_id, stock_percent):
+    """Change the stock percentage for one portfolio."""
+    change(
+        db_file,
+        "UPDATE portfolios SET stock_percent = ? WHERE portfolio_id = ?",
+        (stock_percent, portfolio_id),
+    )

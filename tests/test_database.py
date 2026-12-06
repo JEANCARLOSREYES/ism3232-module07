@@ -68,3 +68,29 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.approve_request(db_file, number) == "Request 1 is already rejected."
     assert database.find_portfolio(db_file, "P100")["stock_percent"] == 60
     assert database.waiting_requests(db_file) == []
+
+
+def test_portfolios_by_stock_percent_counts_portfolios(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_portfolio_stock_percent(db_file, "P100", 40)
+
+    assert database.portfolios_by_stock_percent(db_file) == [
+        {"stock_percent": 20, "portfolios": 1},
+        {"stock_percent": 40, "portfolios": 2},
+        {"stock_percent": 80, "portfolios": 1},
+        {"stock_percent": 100, "portfolios": 1},
+    ]
+
+
+def test_edit_changes_selected_portfolio(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_portfolio_stock_percent(db_file, "P100", 55)
+
+    assert database.find_portfolio(db_file, "P100")["stock_percent"] == 55
+
+
+def test_edit_leaves_other_portfolio_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_portfolio_stock_percent(db_file, "P100", 55)
+
+    assert database.find_portfolio(db_file, "P101")["stock_percent"] == 20
