@@ -133,3 +133,14 @@ def set_portfolio_stock_percent(db_file, portfolio_id, stock_percent):
         "UPDATE portfolios SET stock_percent = ? WHERE portfolio_id = ?",
         (stock_percent, portfolio_id),
     )
+
+
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS securities")
+    conn.execute("DROP TABLE IF EXISTS portfolios")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)

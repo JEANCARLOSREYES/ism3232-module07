@@ -27,7 +27,9 @@ class SupportChatbot:
     def respond(self, user_message):
         """Check for a handoff, then record the message and reply."""
         if self.needs_human(user_message.lower()):
-            return "I'm passing this to PortfolioIQ staff for help."
+            reply = "Please ask a human agent at PortfolioIQ for help with that."
+            self.history.append({"role": "assistant", "content": reply})
+            return reply
 
         self.history.append({"role": "user", "content": user_message})
         reply = self.model_reply()
